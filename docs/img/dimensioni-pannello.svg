@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 460" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Dimensioni del pannello e posizione di ingresso e uscita</title>
+  <rect width="760" height="460" fill="#fff"/>
+  <rect x="90" y="60" width="580" height="340" fill="#fdebd0" stroke="#d35400" stroke-width="3"/>
+  <!-- quota larghezza -->
+  <line x1="90" y1="35" x2="670" y2="35" stroke="#333"/><line x1="90" y1="28" x2="90" y2="42" stroke="#333"/><line x1="670" y1="28" x2="670" y2="42" stroke="#333"/>
+  <text x="380" y="28" text-anchor="middle">385 cm</text>
+  <!-- quota altezza -->
+  <line x1="715" y1="60" x2="715" y2="400" stroke="#333"/><line x1="708" y1="60" x2="722" y2="60" stroke="#333"/><line x1="708" y1="400" x2="722" y2="400" stroke="#333"/>
+  <text x="725" y="235" transform="rotate(90 725 235)" text-anchor="middle">262 cm</text>
+  <!-- uscita -->
+  <circle cx="115" cy="85" r="14" fill="#e74c3c" stroke="#7b241c" stroke-width="2"/>
+  <text x="140" y="90" fill="#7b241c">USCITA aria calda verso casa (sonda pannello)</text>
+  <!-- ingresso -->
+  <circle cx="640" cy="372" r="14" fill="#3498db" stroke="#1b4f72" stroke-width="2"/>
+  <text x="620" y="345" text-anchor="end" fill="#1b4f72">INGRESSO aria dalla stanza</text>
+  <!-- serpentina -->
+  <polyline points="640,372 140,372 140,330 620,330 620,288 140,288 140,246 620,246 620,204 140,204 140,162 620,162 620,120 115,120 115,85" fill="none" stroke="#e67e22" stroke-width="3" stroke-dasharray="9 6" opacity="0.7"/>
+  <text x="380" y="440" text-anchor="middle" fill="#566573" font-size="12">Schema di principio, non in scala. Il numero di passaggi della serpentina è indicativo.</text>
+</svg>

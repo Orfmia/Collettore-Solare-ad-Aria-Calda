@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 430" font-family="Helvetica, Arial, sans-serif" font-size="14">
+  <title>Principio di funzionamento del collettore solare ad aria calda</title>
+  <defs>
+    <marker id="fr" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#c0392b"/></marker>
+    <marker id="fb" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="14" markerHeight="14" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#2471a3"/></marker>
+  </defs>
+  <rect width="900" height="430" fill="#ffffff"/>
+  <!-- stanza -->
+  <rect x="40" y="60" width="420" height="320" fill="#f4f6f7" stroke="#566573" stroke-width="2"/>
+  <text x="250" y="90" text-anchor="middle" font-weight="bold" fill="#566573">STANZA (interno)</text>
+  <!-- parete -->
+  <rect x="460" y="60" width="26" height="320" fill="#d5d8dc" stroke="#566573" stroke-width="2"/>
+  <text x="473" y="50" text-anchor="middle" fill="#566573">parete</text>
+  <!-- pannello -->
+  <rect x="486" y="60" width="380" height="320" fill="#fdebd0" stroke="#d35400" stroke-width="3"/>
+  <text x="676" y="90" text-anchor="middle" font-weight="bold" fill="#a04000">PANNELLO ad aria (esterno)</text>
+  <text x="676" y="110" text-anchor="middle" fill="#a04000" font-size="12">vetrazione in policarbonato + assorbitore scuro</text>
+  <!-- serpentina -->
+  <polyline points="500,330 850,330 850,280 520,280 520,230 850,230 850,180 520,180 520,130" fill="none" stroke="#e67e22" stroke-width="4" stroke-dasharray="10 6"/>
+  <text x="676" y="360" text-anchor="middle" fill="#a04000" font-size="12">percorso dell'aria a serpentina (schematico)</text>
+  <!-- valvola ingresso -->
+  <g>
+    <rect x="466" y="320" width="14" height="30" fill="#7f8c8d"/>
+    <text x="472" y="372" text-anchor="middle" fill="#2c3e50" font-size="12">valvola ingresso</text>
+  </g>
+  <!-- valvola uscita -->
+  <g>
+    <rect x="466" y="120" width="14" height="30" fill="#7f8c8d"/>
+    <text x="472" y="112" text-anchor="middle" fill="#2c3e50" font-size="12">valvola uscita</text>
+  </g>
+  <!-- frecce aria -->
+  <path d="M470,335 H505" stroke="#2471a3" stroke-width="4" marker-end="url(#fb)" fill="none"/>
+  <path d="M520,135 H470" stroke="#c0392b" stroke-width="4" marker-end="url(#fr)" fill="none"/>
+  <path d="M150,335 H100" stroke="none"/>
+  <!-- aria fredda dalla stanza (in basso) -->
+    <text x="330" y="318" text-anchor="middle" fill="#2471a3">aria fredda aspirata dal basso</text>
+  <path d="M200,335 H460" stroke="#2471a3" stroke-width="4" fill="none" marker-end="url(#fb)"/>
+  <!-- aria calda in casa (in alto) -->
+  <path d="M460,135 H300" stroke="#c0392b" stroke-width="4" fill="none" marker-end="url(#fr)"/>
+  <text x="330" y="125" text-anchor="middle" fill="#c0392b">aria calda immessa in alto</text>
+  <!-- sonde -->
+  <circle cx="520" cy="130" r="9" fill="#e74c3c" stroke="#7b241c"/>
+  <text x="536" y="150" fill="#7b241c" font-size="12">sonda pannello</text>
+  <circle cx="150" cy="345" r="9" fill="#3498db" stroke="#1b4f72"/>
+  <text x="165" y="372" fill="#1b4f72" font-size="12" text-anchor="middle">sonda stanza</text>
+  <!-- ventola -->
+  <circle cx="330" cy="260" r="26" fill="#d6eaf8" stroke="#1b4f72" stroke-width="2"/>
+  <text x="330" y="257" text-anchor="middle" font-size="11" fill="#1b4f72">ventola</text>
+  <text x="330" y="271" text-anchor="middle" font-size="11" fill="#1b4f72">5 velocità</text>
+  <!-- ESP32 -->
+  <rect x="60" y="190" width="150" height="70" rx="8" fill="#fcf3cf" stroke="#b7950b" stroke-width="2"/>
+  <text x="135" y="220" text-anchor="middle" font-weight="bold" fill="#7d6608">ESP32</text>
+  <text x="135" y="240" text-anchor="middle" font-size="12" fill="#7d6608">regola ventola e valvole</text>
+  <text x="450" y="415" text-anchor="middle" fill="#566573" font-size="12">Disegno di principio, non in scala: posizione di ventola e numero di passaggi sono indicativi.</text>
+</svg>
