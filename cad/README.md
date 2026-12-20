@@ -9,4 +9,4 @@ cad/
 ```
 
 Licenza dei file di questa cartella: CC BY-SA 4.0 (vedi `LICENSE-DOCS.md`).
-![Valvola a Farfalla e supporto](docs/img/valvola-a-farfalla.jpg)
+![Valvola a Farfalla e supporto](docs/img/valvola-a-farfalla.png)
