@@ -1,0 +1,97 @@
+# Package Home Assistant per il collettore solare ad aria calda.
+#
+# Uso: salva questo file in <config>/packages/collettore.yaml e, in configuration.yaml, abilita i package:
+#
+#   homeassistant:
+#     packages: !include_dir_named packages
+#
+# Poi riavvia Home Assistant. Le entità create (i nomi sono usati dalla dashboard):
+#   sensor.collettore_temperatura_pannello   sensor.collettore_temperatura_stanza
+#   sensor.collettore_potenza                sensor.collettore_portata_aria
+#   sensor.collettore_livello_ventola        sensor.collettore_allarme
+#   binary_sensor.collettore_online
+#   sensor.collettore_energia_totale         (integrale della potenza, kWh)
+#   sensor.collettore_energia_giornaliera / _mensile / _annuale
+#   switch.collettore_manuale, switch.collettore_valvola_aperta, number.collettore_velocita_ventola
+#
+# Se cambi TOPIC_BASE nel firmware, cambia anche i topic qui sotto.
+# Per provare tutto senza impianto, usa tools/simulatore_mqtt.py con --prefisso Casa/CollettoreAriaCalda/
+# (oppure cambia qui il prefisso in Casa/CollettoreAriaCaldaTest/).
+
+mqtt:
+  sensor:
+    - name: "Collettore temperatura pannello"
+      state_topic: "Casa/CollettoreAriaCalda/TemperaturaPannello"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "Collettore temperatura stanza"
+      state_topic: "Casa/CollettoreAriaCalda/TemperaturaInterna"
+      unit_of_measurement: "°C"
+      device_class: temperature
+      state_class: measurement
+    - name: "Collettore potenza"
+      state_topic: "Casa/CollettoreAriaCalda/Watt"
+      unit_of_measurement: "W"
+      device_class: power
+      state_class: measurement
+    - name: "Collettore portata aria"
+      state_topic: "Casa/CollettoreAriaCalda/Airflow"
+      unit_of_measurement: "m³/h"
+      state_class: measurement
+    - name: "Collettore livello ventola"
+      state_topic: "Casa/CollettoreAriaCalda/Duty"
+      state_class: measurement
+    - name: "Collettore allarme"
+      state_topic: "Casa/CollettoreAriaCalda/Allarme"
+  binary_sensor:
+    - name: "Collettore online"
+      state_topic: "Casa/CollettoreAriaCalda/Stato"
+      payload_on: "online"
+      payload_off: "offline"
+      device_class: connectivity
+  # Comandi manuali: stesso topic in lettura e scrittura, come usa il firmware
+  switch:
+    - name: "Collettore manuale"
+      state_topic: "Casa/CollettoreAriaCalda/Manuale"
+      command_topic: "Casa/CollettoreAriaCalda/Manuale"
+      payload_on: "1"
+      payload_off: "0"
+      state_on: "1"
+      state_off: "0"
+    - name: "Collettore valvola aperta"
+      state_topic: "Casa/CollettoreAriaCalda/ValvolaAperta"
+      command_topic: "Casa/CollettoreAriaCalda/ValvolaAperta"
+      payload_on: "1"
+      payload_off: "0"
+      state_on: "1"
+      state_off: "0"
+  number:
+    - name: "Collettore velocita ventola"
+      state_topic: "Casa/CollettoreAriaCalda/VelocitaVentola"
+      command_topic: "Casa/CollettoreAriaCalda/VelocitaVentola"
+      min: 0
+      max: 100
+      step: 1
+      mode: box
+
+# Energia prodotta: integrale della potenza stimata (kWh)
+sensor:
+  - platform: integration
+    source: sensor.collettore_potenza
+    name: "Collettore energia totale"
+    unit_prefix: k
+    unit_time: h
+    round: 2
+    method: left
+
+utility_meter:
+  collettore_energia_giornaliera:
+    source: sensor.collettore_energia_totale
+    cycle: daily
+  collettore_energia_mensile:
+    source: sensor.collettore_energia_totale
+    cycle: monthly
+  collettore_energia_annuale:
+    source: sensor.collettore_energia_totale
+    cycle: yearly

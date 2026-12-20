@@ -1,0 +1,32 @@
+# Esempio di automazioni Home Assistant per il firmware del collettore solare ad aria calda.
+# Da incollare in automations.yaml (o da ricreare dall'editor delle automazioni).
+# Sostituire "notify.notify" con il servizio di notifica del proprio telefono,
+# per esempio notify.mobile_app_nometelefono
+
+- alias: "Collettore solare - allarme"
+  description: "Avvisa quando il collettore segnala un allarme (sonda guasta o sovratemperatura)"
+  trigger:
+    - platform: mqtt
+      topic: "Casa/CollettoreAriaCalda/Allarme"
+  condition:
+    - condition: template
+      value_template: "{{ trigger.payload != 'OK' }}"
+  action:
+    - service: notify.notify
+      data:
+        title: "Collettore solare"
+        message: "ALLARME: {{ trigger.payload }}"
+  mode: single
+
+- alias: "Collettore solare - scheda offline"
+  description: "Avvisa quando l'ESP32 del collettore non è più raggiungibile (Last Will MQTT)"
+  trigger:
+    - platform: mqtt
+      topic: "Casa/CollettoreAriaCalda/Stato"
+      payload: "offline"
+  action:
+    - service: notify.notify
+      data:
+        title: "Collettore solare"
+        message: "La scheda del collettore è OFFLINE: verificare alimentazione e rete."
+  mode: single

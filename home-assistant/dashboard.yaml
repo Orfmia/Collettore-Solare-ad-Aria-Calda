@@ -1,0 +1,104 @@
+# Vista Lovelace del collettore solare ad aria calda.
+# Da incollare come nuova vista nell'editor "YAML grezzo" della dashboard.
+# Richiede le entità del package collettore_package.yaml.
+title: Collettore solare ad aria calda
+path: collettore-solare-aria-calda
+icon: mdi:solar-power-variant-outline
+badges: []
+cards:
+  - type: gauge
+    entity: sensor.collettore_temperatura_pannello
+    name: Temperatura pannello
+    unit: °C
+    needle: true
+    severity:
+      green: 28
+      yellow: 48
+      red: 60
+  - type: gauge
+    entity: sensor.collettore_portata_aria
+    name: Portata aria
+    min: 80
+    max: 220
+    needle: true
+    segments:
+      - from: 80
+        color: '#99EEFF'
+      - from: 90
+        color: '#AAFFAA'
+      - from: 110
+        color: '#EEAAFF'
+      - from: 130
+        color: '#FFEF80'
+      - from: 155
+        color: '#FFA530'
+      - from: 180
+        color: '#FF1010'
+  - type: vertical-stack
+    cards:
+      - type: entity
+        entity: sensor.collettore_temperatura_stanza
+        name: Temperatura aspirazione (stanza)
+        state_color: true
+      - type: entity
+        entity: sensor.collettore_livello_ventola
+        name: Livello ventola (0-5)
+  - type: gauge
+    entity: sensor.collettore_potenza
+    name: Produzione istantanea
+    unit: W
+    min: 0
+    max: 6000
+    needle: true
+    severity:
+      green: 1000
+      yellow: 2000
+      red: 4000
+  - type: vertical-stack
+    cards:
+      - type: entity
+        entity: sensor.collettore_energia_giornaliera
+        name: Produzione giornaliera
+        icon: mdi:gauge
+      - type: entity
+        entity: sensor.collettore_energia_mensile
+        name: Produzione mensile
+        icon: mdi:gauge
+  - type: vertical-stack
+    cards:
+      - type: entity
+        entity: sensor.collettore_energia_annuale
+        name: Produzione anno
+        icon: mdi:gauge
+      - type: entity
+        entity: sensor.collettore_energia_totale
+        name: Produzione totale
+        icon: mdi:lightning-bolt
+  - type: history-graph
+    title: Ultime 12 ore
+    hours_to_show: 12
+    entities:
+      - entity: sensor.collettore_potenza
+      - entity: sensor.collettore_portata_aria
+      - entity: sensor.collettore_temperatura_pannello
+      - entity: sensor.collettore_livello_ventola
+  - type: entities
+    title: Stato e allarmi
+    state_color: true
+    entities:
+      - entity: binary_sensor.collettore_online
+        name: Scheda
+      - entity: sensor.collettore_allarme
+        name: Allarme
+  - type: entities
+    title: Comandi manuali
+    state_color: true
+    entities:
+      - entity: switch.collettore_manuale
+        name: Modalità manuale
+      - entity: switch.collettore_valvola_aperta
+        name: Valvole aperte
+      - entity: number.collettore_velocita_ventola
+        name: Velocità ventola (soglie)
+    # Per mostrare anche temperatura ed umidità di un termometro di casa o la temperatura esterna,
+    # aggiungi una scheda "entity" con la tua entità (per esempio sensor.openweathermap_temperature).
