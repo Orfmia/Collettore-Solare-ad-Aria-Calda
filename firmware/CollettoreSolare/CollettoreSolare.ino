@@ -1,4 +1,4 @@
-// CollettoreSolare.ino ###########################################################
+// CollettoreSolare.ino ########################################################### 
 /* Collettore solare ad aria calda - firmware v1.0
 
   Controlla un collettore solare ad aria calda: misura la temperatura del pannello e quella
