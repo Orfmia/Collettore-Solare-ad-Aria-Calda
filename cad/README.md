@@ -9,4 +9,4 @@ cad/
 ```
 
 Licenza dei file di questa cartella: CC BY-SA 4.0 (vedi `LICENSE-DOCS.md`).
-![Il pannello installato](docs/img/pannello-installato.jpg)
+![Valvola a Farfalla e supporto](docs/img/ValvolaFarfalla.png)
