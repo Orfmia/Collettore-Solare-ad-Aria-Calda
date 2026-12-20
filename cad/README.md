@@ -4,7 +4,7 @@ Questa cartella contiene il modello 3D delle valvole a farfalla (vedi [docs/valv
 
 ```
 cad/
-  valvola-farfalla.FCStd    modello FreeCAD (modificabile)
+  SottotuboVentola31FCStd.FCStd    modello FreeCAD (modificabile) della valvola a farfalla diam. 150 da inserire nei tubi in uscita dall'appartamento verso il pannello di diametro 160 mm.
 
 ```
 
