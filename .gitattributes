@@ -1,5 +1,5 @@
 # Statistiche dei linguaggi di GitHub (Linguist):
-# lo sketch Arduino (.ino) è codice C++
+# lo sketch Arduino (.ino) è codice C++ 
 *.ino linguist-language=C++
 *.ino linguist-detectable=true
 
