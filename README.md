@@ -4,9 +4,9 @@ Un collettore solare **ad aria** autocostruito che scalda un'abitazione: l'aria 
 
 ![Il pannello installato](docs/img/pannello-installato.jpg)
 
-> **Dati di funzionamento:** dal 16 ottobre 2023 al 20 dicembre 2026 il sistema ha prodotto circa **4430 kWh** di energia termica. La produzione è concentrata nella stagione invernale: da primavera a inizio autunno il pannello è coperto con un telo e il sistema è spento.
+
 > ## Ritorno economico payback
-Nei dati rilevati dal **16 ottobre 2023 al 20 dicembre 2026** (1.161 giorni, pari a **3,18 anni**), il collettore ha prodotto circa **4.430 kWh termici** (media di **~1.394 kWh/anno**, concentrati nella stagione invernale). L'assorbimento elettrico di ventola, servomotori ed ESP32 è considerato **nullo** ai fini del bilancio economico, perché il sistema opera con irraggiamento solare in cui l'impianto fotovoltaico domestico copre ampiamente i consumi ausiliari.
+La produzione è concentrata nella stagione invernale: da primavera a inizio autunno il pannello è coperto con un telo e il sistema è spento. Nei dati rilevati dal **16 ottobre 2023 al 20 dicembre 2026** (1.161 giorni, pari a **3,18 anni**), il collettore ha prodotto circa **4.430 kWh termici** (media di **~1.394 kWh/anno**, concentrati nella stagione invernale). L'assorbimento elettrico di ventola, servomotori ed ESP32 è considerato **nullo** ai fini del bilancio economico, perché il sistema opera con irraggiamento solare in cui l'impianto fotovoltaico domestico copre ampiamente i consumi ausiliari.
 
 Confrontando l'energia termica utile con una caldaia a condensazione (rendimento indicativo del 90%, ~9,0 kWh termici per Smc), la produzione equivale a **~155 Smc/anno** di gas naturale.
 
