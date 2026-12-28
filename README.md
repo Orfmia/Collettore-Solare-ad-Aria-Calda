@@ -10,7 +10,7 @@ Un collettore solare **ad aria** autocostruito che scalda un'abitazione: l'aria 
 
 ## Come funziona
 
-![Principio di funzionamento](docs/img/principio-funzionamento.svg)
+![Principio di funzionamento](docs/img/principio-funzionamento.jpeg)
 
 1. La **ventola** fa circolare l'aria: l'aspira dal basso nella stanza, la manda nel pannello, la riprende calda dall'alto e la immette in casa.
 2. La **sonda del pannello** (DS18B20, in alto, all'uscita dell'aria calda) decide il livello di ventilazione. Più il pannello è caldo, più la ventola va veloce, con isteresi per evitare continui cambi di velocità.
