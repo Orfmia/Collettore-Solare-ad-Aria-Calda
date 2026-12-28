@@ -2,6 +2,8 @@
 
 ![Schema dei collegamenti](img/schema-collegamenti.svg)
 
+
+
 > ⚠️ La parte a 230 V va realizzata solo da personale competente. Leggi [sicurezza.md](sicurezza.md).
 
 ## Pin dell'ESP32 (DOIT DevKit V1)
