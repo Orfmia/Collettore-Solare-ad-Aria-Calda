@@ -1,7 +1,7 @@
 # Collegamenti elettrici
 
 
-![Schema dei collegamenti](img/sk2.jpeg)
+![Schema dei collegamenti](img/sk11.jpeg)
 
 
 ![Schema dei collegamenti](img/schema-collegamenti.svg)
