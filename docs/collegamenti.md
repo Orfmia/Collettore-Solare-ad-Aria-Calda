@@ -1,12 +1,13 @@
 # Collegamenti elettrici
 
-![Schema dei collegamenti](img/sk1.png)
+
+![Schema dei collegamenti](img/sk2.jpeg)
 
 
 ![Schema dei collegamenti](img/schema-collegamenti.svg)
 
-![Schema dei collegamenti](img/sk2.jpeg)
 
+![Schema dei collegamenti](img/sk1.png)
 
 > ⚠️ La parte a 230 V va realizzata solo da personale competente. Leggi [sicurezza.md](sicurezza.md).
 
