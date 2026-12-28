@@ -5,6 +5,23 @@ Un collettore solare **ad aria** autocostruito che scalda un'abitazione: l'aria 
 ![Il pannello installato](docs/img/pannello-installato.jpg)
 
 > **Dati di funzionamento:** dal 16 ottobre 2023 al 20 dicembre 2026 il sistema ha prodotto circa **4430 kWh** di energia termica. La produzione è concentrata nella stagione invernale: da primavera a inizio autunno il pannello è coperto con un telo e il sistema è spento.
+> ## Ritorno economico payback
+Nei dati rilevati dal **16 ottobre 2023 al 20 dicembre 2026** (1.161 giorni, pari a **3,18 anni**), il collettore ha prodotto circa **4.430 kWh termici** (media di **~1.394 kWh/anno**, concentrati nella stagione invernale). L'assorbimento elettrico di ventola, servomotori ed ESP32 è considerato **nullo** ai fini del bilancio economico, perché il sistema opera con irraggiamento solare in cui l'impianto fotovoltaico domestico copre ampiamente i consumi ausiliari.
+
+Confrontando l'energia termica utile con una caldaia a condensazione (rendimento indicativo del 90%, ~9,0 kWh termici per Smc), la produzione equivale a **~155 Smc/anno** di gas naturale.
+
+- **Costo indicativo del pannello:** 3.500 €
+- **Detrazione fiscale (55% in 10 anni):** 1.925 € (192,50 €/anno, subordinata a capienza IRPEF)
+- **Costo netto di riferimento:** 1.575 €
+
+| Scenario gas (tutto incluso) | Costo kWh termico | Risparmio annuo stimato | Payback semplice (su 1.575 € netti) | Payback semplice (su 3.500 € lordi) |
+| :--- | :---: | :---: | :---: | :---: |
+| **1,05 €/Smc** | 0,117 € | ~163 € | **9,7 anni** | 21,5 anni |
+| **1,25 €/Smc** | 0,139 € | ~194 € | **8,1 anni** | 18,1 anni |
+| **1,50 €/Smc** | 0,167 € | ~232 € | **6,8 anni** | 15,1 anni |
+| **1,75 €/Smc** | 0,194 € | ~271 € | **5,8 anni** | 12,9 anni |
+
+*Nota:* il payback semplice qui riportato divide il capitale per il solo risparmio gas annuo (senza attualizzazione e senza cumulare le rate fiscali nel flusso di cassa anno per anno); il risultato effettivo dipende dalla tariffa gas, dal rendimento dell'impianto esistente e dall'effettiva fruizione della detrazione.
 
 > ⚠️ **Sicurezza.** Il progetto comprende parti a **230 V** (regolatore di velocità, ventola, alimentatore). Va costruito solo da chi sa lavorare in sicurezza su impianti elettrici. Leggi [docs/sicurezza.md](docs/sicurezza.md) prima di iniziare. Il progetto è offerto "così com'è", senza alcuna garanzia (vedi licenze).
 
